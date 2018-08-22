@@ -9,8 +9,6 @@ $ NODE_HARD_DISK="$(inxi -p)"
 $ curl -H "Content-Type: application/json" -X POST -d "{\"system\":\"${NODE_SYSTEM}\",\"cpu\":\"${NODE_CPU}\",\"hard_disk\":\"${NODE_HARD_DISK}\"}" http://task.api/node/create
 ```
 
-
-
 # Creating a node moment
 
 After you've created your node you operate similar inxi commands to store a snapshot of how the node is doing with cpu and memory information. This way we can determine which node might soon be overloaded and delay its request to choose new task. Don't forget to include the nodes current HASH_ID when providing the snapshot.
@@ -23,4 +21,3 @@ $ NODE_TEMPERATURE="$(inxi -s)"
 $ NODE_WEATHER="$(inxi -w)"
 $ curl -H "Content-Type: application/json" -X POST -d "{\"hash_id\":\"${NODE_HASH_ID}\",\"cpu_usage\":\"${NODE_CPU_USAGE}\",\"memory_usage\":\"${NODE_MEMORY_USAGE}\",\"hard_disk_usage\":\"${NODE_HARD_DISK_USAGE}\",\"temperature\":\"${NODE_TEMPERATURE}\",\"weather\":\"${NODE_WEATHER}\"}" http://task.api/nodemoment/create
 ```
-
