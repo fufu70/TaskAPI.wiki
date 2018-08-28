@@ -6,7 +6,7 @@ Initializing information with [inxi](https://www.tecmint.com/inxi-command-to-fin
 $ NODE_SYSTEM="$(inxi -S)"
 $ NODE_CPU="$(inxi -C)"
 $ NODE_HARD_DISK="$(inxi -p)"
-$ curl -H "Content-Type: application/json" -X POST -d "{\"system\":\"${NODE_SYSTEM}\",\"cpu\":\"${NODE_CPU}\",\"hard_disk\":\"${NODE_HARD_DISK}\"}" http://task.api/node/create
+$ curl --data "system=${NODE_SYSTEM}&cpu=${NODE_CPU}&hard_disk=${NODE_HARD_DISK}" http://task.api/node/create
 ```
 
 # Creating a node moment
@@ -19,5 +19,5 @@ $ NODE_MEMORY_USAGE="$(inxi -t m)"
 $ NODE_HARD_DISK_USAGE="$(inxi -p)"
 $ NODE_TEMPERATURE="$(inxi -s)"
 $ NODE_WEATHER="$(inxi -w)"
-$ curl -H "Content-Type: application/json" -X POST -d "{\"hash_id\":\"${NODE_HASH_ID}\",\"cpu_usage\":\"${NODE_CPU_USAGE}\",\"memory_usage\":\"${NODE_MEMORY_USAGE}\",\"hard_disk_usage\":\"${NODE_HARD_DISK_USAGE}\",\"temperature\":\"${NODE_TEMPERATURE}\",\"weather\":\"${NODE_WEATHER}\"}" http://task.api/nodemoment/create
+$ curl --data "node_hash_id=${NODE_HASH_ID}&cpu_usage=${NODE_CPU_USAGE}&memory_usage=${NODE_MEMORY_USAGE}&hard_disk_usage=${NODE_HARD_DISK_USAGE}&temperature=${NODE_TEMPERATURE}&weather=${NODE_WEATHER}" http://task.api/nodemoment/create
 ```
